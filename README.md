@@ -2,12 +2,12 @@
 
 A small full-stack task tracker used as a UI automation target. It is an Ext JS 3.4 grid with a modal form, backed by a Spring Boot API and PostgreSQL.
 
-Everything runs in Docker. The host does not need Java, Maven, or PostgreSQL installed.
+Everything runs in Docker. The host does not need Java, Maven, Node, pnpm, or PostgreSQL installed.
 
 ## Layout
 
 ```text
-frontend/    Ext JS 3.4 UI, served by Nginx
+frontend/    React + Material UI home page and Ext JS 3.4 demo, served by Nginx
 backend/     Spring Boot 4.2 API (Java 17, Maven)
 docker/      Postgres init script
 ```
@@ -22,7 +22,7 @@ From the repository root:
 docker compose up -d --build
 ```
 
-Open [http://localhost:8080/index.html](http://localhost:8080/index.html).
+Open [http://localhost:8080/](http://localhost:8080/) for the Material UI home page. The Ext JS demo is at [http://localhost:8080/extjs/index.html](http://localhost:8080/extjs/index.html).
 
 Stop the stack with:
 
@@ -31,6 +31,20 @@ docker compose down
 ```
 
 `docker compose down -v` also removes the Postgres volume.
+
+## pnpm
+
+pnpm is available only through Docker. Use it for Node work in `frontend/`; a local pnpm install is not required.
+
+The `pnpm` service is a tools profile, so `docker compose up` does not start it. Commands run with `frontend/` mounted as the working directory:
+
+```bash
+docker compose --profile tools run --rm pnpm --version
+docker compose --profile tools run --rm pnpm install
+docker compose --profile tools run --rm pnpm add <package>
+```
+
+A frontend dev server started this way is published on [http://localhost:5173](http://localhost:5173). The production home page is built with pnpm inside the frontend Docker image.
 
 ## What you should see
 

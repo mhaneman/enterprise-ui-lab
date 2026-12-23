@@ -40,5 +40,18 @@ services:
       backend:
         condition: service_healthy
 
+  pnpm:
+    build:
+      context: ./docker/pnpm
+    profiles: ["tools"]
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+      - pnpm-store:/pnpm/store
+    ports:
+      - "5173:5173"
+    entrypoint: ["pnpm"]
+
 volumes:
   extjs-demo-pgdata:
+  pnpm-store:
