@@ -14,7 +14,7 @@ export default function App() {
       <AppBar position="static">
         <Toolbar>
           <Typography variant="h6" component="div">
-            Ext JS Demo
+            Enterprise UI Lab
           </Typography>
         </Toolbar>
       </AppBar>

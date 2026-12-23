@@ -9,13 +9,17 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.example</groupId>
-	<artifactId>extjs-demo</artifactId>
+	<artifactId>enterprise-ui-lab</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>extjs-demo</name>
+	<name>enterprise-ui-lab</name>
 	<description/>
 	<url/>
 	<licenses>
-		<license/>
+		<license>
+			<name>GNU General Public License v3.0</name>
+			<url>https://www.gnu.org/licenses/gpl-3.0.html</url>
+			<distribution>repo</distribution>
+		</license>
 	</licenses>
 	<developers>
 		<developer/>

@@ -1,4 +1,4 @@
-# Ext JS 3.4 Demo
+# Enterprise UI Lab
 
 A small full-stack task tracker used as a UI automation target. It is an Ext JS 3.4 grid with a modal form, backed by a Spring Boot API and PostgreSQL.
 
@@ -72,10 +72,18 @@ JSON responses use Ext JS 3 `JsonStore` fields: `success`, `total`, and `data`.
 
 ## Database
 
-Postgres runs as `extjs-demo-db` and is published on `localhost:5432`.
+Postgres runs as `enterprise-ui-lab-db` and is published on `localhost:5432`.
 
 - database: `extjs_demo`
 - user: `postgres`
 - password: `your_password`
 
 The `tasks` table and seed rows are created by `docker/postgres/init.sql` on a fresh volume. Hibernate uses `ddl-auto=update` after that.
+
+## License
+
+This project vendors the open-source Ext JS 3.4.1.1 GPL build. Ext JS 3.4 is dual-licensed: GPL v3 for open-source use, or a commercial Sencha license for proprietary use.
+
+Because this repository distributes Ext JS under the GPL, the project is licensed under the **GNU General Public License v3.0**. The full GPL text is in [`LICENSE`](LICENSE). Sencha's Ext JS licensing notice is in [`NOTICE`](NOTICE). The same files are also kept next to the vendored library in `frontend/public/extjs/ext-3.4.1/`.
+
+React, Material UI, Spring Boot, and PostgreSQL keep their own upstream licenses. Using Ext JS in a closed-source product would require Sencha's commercial license instead of the GPL build.
