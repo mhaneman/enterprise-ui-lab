@@ -9,6 +9,7 @@ Everything runs in Docker. The host does not need Java, Maven, Node, pnpm, or Po
 ```text
 frontend/    React + Material UI home page and Ext JS 3.4 demo, served by Nginx
 backend/     Spring Boot 4.2 API (Java 17, Maven)
+tests/       Playwright specs, run through Docker
 docker/      Postgres init script
 ```
 
@@ -45,6 +46,17 @@ docker compose --profile tools run --rm pnpm add <package>
 ```
 
 A frontend dev server started this way is published on [http://localhost:5173](http://localhost:5173). The production home page is built with pnpm inside the frontend Docker image.
+
+## Tests
+
+Playwright runs in Docker. Specs live in `tests/specs`. Start the app first, then run the test profile:
+
+```bash
+docker compose up -d --build
+docker compose --profile test run --rm playwright
+```
+
+GitHub Actions runs the same Compose stack and Playwright service on push and pull request.
 
 ## What you should see
 

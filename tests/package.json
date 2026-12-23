@@ -1,0 +1,14 @@
+{
+  "name": "enterprise-ui-lab-tests",
+  "private": true,
+  "version": "0.0.1",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}

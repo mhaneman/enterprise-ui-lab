@@ -54,6 +54,19 @@ services:
       - "5173:5173"
     entrypoint: ["pnpm"]
 
+  playwright:
+    build: ./tests
+    profiles: ["test"]
+    environment:
+      BASE_URL: http://frontend
+    depends_on:
+      frontend:
+        condition: service_started
+    volumes:
+      - ./tests/specs:/work/specs
+      - ./tests/playwright-report:/work/playwright-report
+      - ./tests/test-results:/work/test-results
+
 volumes:
   enterprise-ui-lab-pgdata:
   pnpm-store:

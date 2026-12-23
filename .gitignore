@@ -2,6 +2,10 @@ target/
 backend/target/
 frontend/node_modules/
 frontend/dist/
+tests/node_modules/
+tests/test-results/
+tests/playwright-report/
+tests/blob-report/
 .idea/
 *.iml
 .vscode/
